@@ -1,14 +1,14 @@
 # Hinglish Scam Detector
 
-I made this small app to help spot suspicious SMS and WhatsApp messages in English or Hinglish. Paste a message and it gives you a rough scam score, along with a few warning signs it noticed.
+A small project for checking suspicious SMS and WhatsApp messages in English or Hinglish. Paste a message and press **Check** to get a scam score and see which warning signs matched.
 
-[Try the live app](https://hinglish-scam-detector.streamlit.app/)
+[Open the live app](https://hinglish-scam-detector.streamlit.app/)
 
-It’s only a quick second opinion. A high score doesn’t prove a message is a scam, and a low score doesn’t make it safe.
+This is a basic demo. It can miss a scam or flag a normal message, so use your judgement too.
 
-## Run it locally
+## Run locally
 
-You’ll need Python 3.10 or newer. The first run needs an internet connection to download the English SMS dataset.
+You’ll need Python 3.10 or newer. The first run downloads an English SMS dataset, so it needs an internet connection.
 
 ```powershell
 python -m venv .venv
@@ -17,18 +17,16 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## How it works
+## About the data
 
-The model learns from English SMS examples and a small set of Hinglish examples. It looks at word and character patterns, so it can pick up some spelling variations. The warning signs shown under a result come from simple text checks; they’re there to give a bit of context, not to explain every decision the model makes.
+The model uses word and character patterns from English SMS examples and a small Hinglish set. The warning signs below a result are simple text matches; they aren’t an explanation of the model’s score.
 
-The Hinglish examples were made for this project, not collected from real conversations. There are 32 training examples and 16 test examples, and the training examples are repeated to give them more weight. That’s far too little data to judge how well the detector would work on messages people actually receive. The test scores are useful for checking that the code runs, but they are not a measure of real-world accuracy.
+The Hinglish messages were made as examples for this project. They aren’t real conversations: there are 32 training messages and 16 test messages. The training set is repeated to give it more weight. That’s nowhere near enough data to say how well this works on real messages, so treat the test scores as a basic check of the project, not proof that the detector is accurate.
 
-The English SMS data comes from [justmarkham/pycon-2016-tutorial](https://github.com/justmarkham/pycon-2016-tutorial).
+The English SMS data is from [justmarkham/pycon-2016-tutorial](https://github.com/justmarkham/pycon-2016-tutorial).
 
-## Please keep private details out
-
-Don’t paste messages that include someone’s name, phone number, account details, or other private information. Never share an OTP, PIN, or card details with someone who contacts you.
+Please don’t paste messages with names, phone numbers, or account details into the app. Never share an OTP, PIN, or card details with someone who contacts you.
 
 ## License
 
-This repository doesn’t have a license yet, so reuse isn’t granted by default.
+There’s no license in this repository yet.
